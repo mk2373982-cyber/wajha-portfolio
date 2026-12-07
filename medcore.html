@@ -142,6 +142,55 @@
         margin: 0;
         line-height: 1.65;
       }
+      .mc-download-cards {
+        display: grid;
+        gap: 12px;
+        margin-top: 22px;
+      }
+      .mc-dl-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        padding: 14px 16px;
+        text-decoration: none;
+        color: #fff;
+        transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+      }
+      .mc-dl-item:hover {
+        border-color: #5b8cff;
+        background: rgba(91, 140, 255, 0.1);
+        transform: translateY(-2px);
+      }
+      .mc-dl-item.primary {
+        background: rgba(40, 75, 255, 0.18);
+        border-color: rgba(91, 140, 255, 0.45);
+      }
+      .mc-dl-info strong {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 3px;
+      }
+      .mc-dl-info small {
+        display: block;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.62);
+      }
+      .mc-dl-tag {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #284bff;
+        color: #fff;
+        white-space: nowrap;
+      }
+      .mc-dl-item:not(.primary) .mc-dl-tag {
+        background: rgba(255, 255, 255, 0.1);
+      }
     </style>
   </head>
   <body class="portfolio">
@@ -171,9 +220,14 @@
           <a href="#download">التحميل والتجربة</a>
         </nav>
         <div class="header-actions">
-          <a class="pill-cta magnetic-btn" data-magnetic href="#download">
-            <span>اطلب نسختك</span>
-            <span class="cta-arrow" aria-hidden="true">↗</span>
+          <a
+            class="pill-cta magnetic-btn"
+            data-magnetic
+            href="https://github.com/mk2373982-cyber/manzouma-ris/releases/latest/download/MedCore-Setup.exe"
+            download
+          >
+            <span>تحميل مباشر (.exe)</span>
+            <span class="cta-arrow" aria-hidden="true">↓</span>
           </a>
           <button
             class="menu-toggle"
@@ -219,17 +273,22 @@
             ثوانٍ.
           </p>
           <div class="hero-actions">
-            <a class="btn blue magnetic-btn" data-magnetic href="#download">
-              <span>حمّل النسخة التجريبية</span>
+            <a
+              class="btn blue magnetic-btn"
+              data-magnetic
+              href="https://github.com/mk2373982-cyber/manzouma-ris/releases/latest/download/MedCore-Setup.exe"
+              download
+            >
+              <span>حمّل المنظومة للويندوز (.exe)</span>
               <span class="btn-arrow" aria-hidden="true">↓</span>
             </a>
-            <a class="round-link" href="#features">
+            <a class="round-link" href="#download">
               <span class="round-arrow" aria-hidden="true">↓</span>
-              <span>اكتشف إمكانيات النظام</span>
+              <span>أداة الوورد وكود التفعيل</span>
             </a>
           </div>
           <div class="hero-qualities">
-            <span>Windows 10 / 11</span>
+            <span>Windows 10 / 11 (64-bit)</span>
             <span class="meta-sep" aria-hidden="true">·</span>
             <span>قاعدة بيانات محلية آمنة</span>
             <span class="meta-sep" aria-hidden="true">·</span>
@@ -250,7 +309,7 @@
 
             <div class="mc-mockup-window">
               <div class="mc-mockup-bar">
-                <span dir="ltr">MedCore RIS / Clinic v2.4 — Localhost</span>
+                <span dir="ltr">MedCore RIS / Clinic — Localhost</span>
                 <div class="mc-dots" aria-hidden="true"><i></i><i></i><i></i></div>
               </div>
               <div class="mc-mockup-body">
@@ -332,9 +391,14 @@
               كل شاشة في MedCore مبنية لتنفيذ المهمة بأقل عدد من النقرات، مع حفظ بيانات المرضى
               محلياً على جهازك لضمان الخصوصية الكاملة وعدم التوقف عند انقطاع الإنترنت.
             </p>
-            <a class="btn blue magnetic-btn" data-magnetic href="#download">
-              <span>احصل على النسخة الكاملة</span>
-              <span class="btn-arrow" aria-hidden="true">↗</span>
+            <a
+              class="btn blue magnetic-btn"
+              data-magnetic
+              href="https://github.com/mk2373982-cyber/manzouma-ris/releases/latest/download/MedCore-Setup.exe"
+              download
+            >
+              <span>تحميل النسخة الكاملة (.exe)</span>
+              <span class="btn-arrow" aria-hidden="true">↓</span>
             </a>
           </div>
           <div class="deliverables reveal-on-scroll">
@@ -443,21 +507,48 @@
       <section class="p-contact" id="download">
         <div class="shell contact-layout reveal-on-scroll">
           <div class="contact-copy">
-            <p class="eyebrow">ابدأ تطوير إدارة مركزك</p>
-            <h2>حمّل النسخة أو<br />اطلب عرضاً مباشراً.</h2>
+            <p class="eyebrow">التحميل المباشر والتفعيل</p>
+            <h2>حمّل الملفات الآن<br />وابدأ تشغيل مركزك.</h2>
             <p>
-              تواصل معنا للحصول على رابط التحميل المباشر، أو لترتيب جلسة تهيئة وتجربة مجانية على
-              جهاز مركزك.
+              حمّل برنامج التثبيت الأساسي للويندوز، وأداة ربط Microsoft Word الاختيارية لكتابة
+              التقارير بضغطة زر.
             </p>
+
+            <div class="mc-download-cards">
+              <a
+                class="mc-dl-item primary"
+                href="https://github.com/mk2373982-cyber/manzouma-ris/releases/latest/download/MedCore-Setup.exe"
+                download
+              >
+                <div class="mc-dl-info">
+                  <strong>1. منظومة MedCore الأساسية (MedCore-Setup.exe)</strong>
+                  <small>مثبّت السيرفر والواجهة الكاملة · Windows 10/11 (36.6 MB)</small>
+                </div>
+                <span class="mc-dl-tag">تحميل مباشر ↓</span>
+              </a>
+
+              <a
+                class="mc-dl-item"
+                href="https://github.com/mk2373982-cyber/manzouma-ris/releases/latest/download/Manzouma-Word-Setup.exe"
+                download
+              >
+                <div class="mc-dl-info">
+                  <strong>2. أداة ربط الوورد (Manzouma-Word-Setup.exe)</strong>
+                  <small>لفتح وتحرير تقارير Microsoft Word تلقائياً (15.4 MB)</small>
+                </div>
+                <span class="mc-dl-tag">تحميل الأداة ↓</span>
+              </a>
+            </div>
+
             <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px">
               <a
                 class="btn blue magnetic-btn"
                 data-magnetic
-                href="https://wa.me/201555205993?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D9%86%D8%B3%D8%AE%D8%A9%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D9%85%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20MedCore"
+                href="https://wa.me/201555205993?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%AD%D9%85%D9%91%D9%84%D8%AA%20%D9%86%D8%B8%D8%A7%D9%85%20MedCore%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%83%D9%88%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span>اطلب رابط التحميل عبر واتساب</span>
+                <span>اطلب كود التفعيل عبر واتساب</span>
                 <span class="btn-arrow" aria-hidden="true">↗</span>
               </a>
               <a class="round-link" href="./index.html">
@@ -498,7 +589,7 @@
               ></textarea>
             </label>
             <button type="submit" class="btn blue magnetic-btn" data-magnetic>
-              <span>أرسل طلب التجربة على واتساب</span>
+              <span>أرسل طلب التفعيل على واتساب</span>
               <span class="btn-arrow" aria-hidden="true">↗</span>
             </button>
             <p class="form-note">
