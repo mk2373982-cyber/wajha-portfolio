@@ -3,462 +3,522 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#141b32" />
+    <meta name="theme-color" content="#030508" />
     <meta
       name="description"
-      content="MedCore — منظومة إدارة مراكز الأشعة والمعامل والعيادات الطبية. يعمل بدون إنترنت، استقبال وحسابات وتقارير وورد وPDF وأرشفة فحوصات بالموبايل."
+      content="منظومة MedCore لإدارة مراكز الأشعة والمعامل والعيادات — نظام سطح مكتب سريع يعمل بدون إنترنت مع تقارير Word وPDF وأرشفة بالموبايل."
     />
-    <meta property="og:title" content="MedCore — منظومة إدارة المراكز الطبية والعيادات | واجهة" />
+    <meta property="og:title" content="MedCore — إدارة طبية متكاملة، بسرعة واستقرار" />
     <meta
       property="og:description"
-      content="حمّل أحدث إصدار رسمي من نظام MedCore لإدارة مراكز الأشعة والمعامل والعيادات."
+      content="نظام سطح مكتب متكامل للاستقبال والحسابات والتقارير الطبية وأرشفة الفحوصات بالموبايل لمراكز الأشعة والعيادات."
     />
-    <title>MedCore — منظومة إدارة المراكز الطبية والعيادات | واجهة</title>
+    <title>MedCore — إدارة طبية متكاملة | واجهة</title>
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="./assets/alexandria.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./portfolio-updates.css" />
     <style>
-      .mc-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: #f0f2ff;
-        color: var(--blue);
-        padding: 7px 14px;
-        border-radius: 999px;
-        font-size: 11px;
-        font-weight: 650;
-        margin-bottom: 18px;
-      }
-      .mc-badge i {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #16a34a;
-      }
-      .mc-hero {
-        padding-block: 56px 70px;
-        display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 48px;
-        align-items: center;
-      }
-      .mc-hero h1 {
-        font-size: clamp(34px, 3.8vw, 54px);
-        margin-bottom: 18px;
-      }
-      .mc-hero-desc {
-        font-size: 14px;
-        color: var(--muted);
-        line-height: 2.1;
-        max-width: 540px;
-      }
-      .mc-release-card {
-        background: var(--paper);
-        border: 1px solid var(--line);
+      .mc-mockup-window {
+        position: relative;
+        z-index: 2;
+        background: #0b0f19;
+        border: 1px solid rgba(255, 255, 255, 0.12);
         border-radius: 18px;
-        padding: 28px;
+        overflow: hidden;
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
       }
-      .mc-release-head {
+      .mc-mockup-bar {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        gap: 12px;
-        padding-bottom: 16px;
-        border-bottom: 1px solid var(--line);
-        margin-bottom: 20px;
-      }
-      .mc-ver-pill {
-        background: var(--ink);
-        color: #fff;
-        font-size: 11px;
-        font-weight: 700;
-        padding: 5px 12px;
-        border-radius: 999px;
-        direction: ltr;
-      }
-      .mc-dl-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-        margin-top: 28px;
-      }
-      .mc-dl-card {
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 28px;
-        display: flex;
-        flex-direction: column;
         justify-content: space-between;
-        gap: 20px;
-        transition: border-color 0.25s, box-shadow 0.25s;
+        padding: 12px 16px;
+        background: rgba(255, 255, 255, 0.04);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.65);
       }
-      .mc-dl-card:hover {
-        border-color: var(--blue);
-        box-shadow: 0 14px 30px #171d320d;
-      }
-      .mc-dl-card.featured {
-        border-color: #284bff55;
-        background: linear-gradient(180deg, #f8f9ff 0%, #ffffff 100%);
-      }
-      .mc-dl-tag {
-        font-size: 10px;
-        font-weight: 700;
-        color: var(--blue);
-        background: #eef1ff;
-        padding: 5px 11px;
-        border-radius: 999px;
-        display: inline-block;
-        margin-bottom: 12px;
-      }
-      .mc-dl-meta {
+      .mc-dots {
         display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-        font-size: 11px;
-        color: var(--muted);
-        padding-top: 12px;
-        border-top: 1px solid #edf0f6;
+        gap: 6px;
       }
-      .mc-sectors {
+      .mc-dots i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.22);
+        display: inline-block;
+      }
+      .mc-mockup-body {
+        padding: 20px;
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+      .mc-kpi-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .mc-kpi {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      .mc-kpi small {
+        display: block;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.55);
+        margin-bottom: 4px;
+      }
+      .mc-kpi strong {
+        font-size: 17px;
+        color: #fff;
+        font-weight: 700;
+      }
+      .mc-kpi strong.accent {
+        color: #5b8cff;
+      }
+      .mc-table-card {
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 12px;
+        padding: 14px;
+        display: grid;
+        gap: 10px;
+      }
+      .mc-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 13px;
+      }
+      .mc-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .mc-badge {
+        font-size: 11px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: rgba(40, 75, 255, 0.22);
+        color: #8ab0ff;
+        border: 1px solid rgba(91, 140, 255, 0.3);
+      }
+      .mc-badge.done {
+        background: rgba(16, 185, 129, 0.16);
+        color: #6ee7b7;
+        border-color: rgba(16, 185, 129, 0.3);
+      }
+      .mc-specs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
         gap: 16px;
         margin-top: 28px;
       }
-      .mc-sector-box {
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 20px 16px;
+      .mc-spec-box {
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 20px;
       }
-      .mc-sector-box strong {
+      .mc-spec-box span {
+        font-size: 12px;
+        color: #5b8cff;
         display: block;
-        font-size: 14px;
         margin-bottom: 6px;
       }
-      .mc-sector-box span {
-        font-size: 11px;
-        color: var(--muted);
-        line-height: 1.9;
+      .mc-spec-box strong {
+        font-size: 16px;
+        color: #fff;
         display: block;
+        margin-bottom: 6px;
       }
-      .mc-smartscreen {
-        margin-top: 32px;
-        background: #fffbeb;
-        border: 1px solid #fde68a;
-        border-radius: 14px;
-        padding: 20px 24px;
-        font-size: 12px;
-        color: #78350f;
-        line-height: 2;
-      }
-      .mc-smartscreen strong {
-        color: #92400e;
-        display: block;
-        margin-bottom: 4px;
-      }
-      @media (max-width: 900px) {
-        .mc-hero,
-        .mc-dl-grid {
-          grid-template-columns: 1fr;
-        }
-        .mc-sectors {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-      @media (max-width: 520px) {
-        .mc-sectors {
-          grid-template-columns: 1fr;
-        }
+      .mc-spec-box p {
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.65);
+        margin: 0;
+        line-height: 1.65;
       }
     </style>
   </head>
-  <body>
-    <header class="p-header shell">
-      <a class="p-logo" href="./index.html" aria-label="واجهة، الصفحة الرئيسية">
-        <span class="logo-shape" aria-hidden="true"></span>
-        <span>واجهة</span>
-        <span class="logo-caption">مركز تحميل المنتجات</span>
-      </a>
-      <nav aria-label="القائمة">
-        <a href="./index.html#work">كل الأعمال</a>
-        <a href="#downloads">التحميل المباشر</a>
-        <a href="#features">المميزات</a>
-        <a href="#install">خطوات التثبيت</a>
-      </nav>
-      <a
-        class="pill-cta"
-        href="https://wa.me/201555205993?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%86%D8%B8%D8%A7%D9%85%20MedCore%20%D9%88%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%83%D9%88%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A3%D9%88%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84."
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span>اطلب كود التفعيل</span>
-        <span aria-hidden="true">↗</span>
-      </a>
+  <body class="portfolio">
+    <!-- الخلفية التفاعلية الحية وطبقة الملمس السينمائي -->
+    <canvas id="fluid-canvas" class="fluid-canvas" aria-hidden="true"></canvas>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- المؤشر المخصص للديسكتوب -->
+    <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+      <div class="cursor-ring">
+        <span class="cursor-label">MedCore ↗</span>
+      </div>
+      <div class="cursor-dot"></div>
+    </div>
+
+    <!-- شريط التنقل الرئيسي -->
+    <header class="p-header">
+      <div class="shell p-header-inner">
+        <a class="p-logo" href="./index.html" aria-label="واجهة، الصفحة الرئيسية">
+          <span class="logo-shape" aria-hidden="true"></span>
+          <span>واجهة</span>
+        </a>
+        <nav aria-label="قائمة MedCore">
+          <a href="./index.html">الرئيسية</a>
+          <a href="#features">المميزات</a>
+          <a href="#workflow">دورة العمل</a>
+          <a href="#download">التحميل والتجربة</a>
+        </nav>
+        <div class="header-actions">
+          <a class="pill-cta magnetic-btn" data-magnetic href="#download">
+            <span>اطلب نسختك</span>
+            <span class="cta-arrow" aria-hidden="true">↗</span>
+          </a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="افتح القائمة"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
     </header>
 
+    <nav id="mobile-nav" class="mobile-nav" aria-label="قائمة الموبايل" hidden>
+      <a href="./index.html">الرئيسية</a>
+      <a href="#features">المميزات</a>
+      <a href="#workflow">دورة العمل</a>
+      <a href="#download">التحميل والتجربة</a>
+    </nav>
+
     <main>
-      <section class="shell mc-hero">
-        <div>
-          <div class="mc-badge">
-            <i aria-hidden="true"></i>
-            <span>نظام سطح مكتب احترافي — يعمل 100% بدون إنترنت</span>
+      <!-- القسم الافتتاحي Hero -->
+      <section class="p-hero shell">
+        <div class="p-hero-copy">
+          <div class="availability">
+            <span class="kicker-rule" aria-hidden="true"></span>
+            <span>نظام سطح مكتب طبي · يعمل بدون إنترنت</span>
           </div>
-          <h1>MedCore<br />لإدارة المراكز الطبية.</h1>
-          <p class="mc-hero-desc">
-            منظومة متكاملة لإدارة الاستقبال، الحسابات والورديات، التقارير الطبية عبر Microsoft
-            Word وPDF، وأرشفة الفحوصات السابقة بالكاميرا الفورية للموبايل — مصممة لسرعة العمل
-            اليومي في مراكز الأشعة والمعامل والعيادات.
+          <h1 class="hero-headline">
+            <span class="reveal-line"
+              ><span class="reveal-line-inner">منظومة MedCore</span></span
+            >
+            <span class="reveal-line"
+              ><span class="reveal-line-inner"
+                >لإدارة المراكز <span class="headline-accent">بسرعة واستقرار.</span></span
+              ></span
+            >
+          </h1>
+          <p class="hero-description">
+            نظام متكامل صُمّم خصيصاً لمراكز الأشعة، المعامل، والعيادات التخصصية. يدير الاستقبال،
+            إيصالات الدفع الحرارية، كتابة التقارير بصيغتي Word وPDF، وأرشفة الفحوصات بالموبايل في
+            ثوانٍ.
           </p>
           <div class="hero-actions">
-            <a class="btn blue" href="#downloads">
-              <span>تحميل أحدث نسخة الآن</span>
-              <span>↓</span>
+            <a class="btn blue magnetic-btn" data-magnetic href="#download">
+              <span>حمّل النسخة التجريبية</span>
+              <span class="btn-arrow" aria-hidden="true">↓</span>
             </a>
-            <a
-              class="round-link"
-              href="https://wa.me/201555205993?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B3%D8%AE%D8%A9%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%2014%20%D9%8A%D9%88%D9%85%20%D9%85%D9%86%20MedCore."
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="round-arrow" aria-hidden="true">↗</span>
-              <span>اطلب نسخة تجريبية 14 يوم</span>
+            <a class="round-link" href="#features">
+              <span class="round-arrow" aria-hidden="true">↓</span>
+              <span>اكتشف إمكانيات النظام</span>
             </a>
+          </div>
+          <div class="hero-qualities">
+            <span>Windows 10 / 11</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>قاعدة بيانات محلية آمنة</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>دعم QR للموبايل</span>
           </div>
         </div>
 
-        <aside class="mc-release-card" aria-label="بيانات الإصدار الحالي">
-          <div class="mc-release-head">
-            <div>
-              <p class="eyebrow" style="margin-bottom: 4px">الإصدار الرسمي المتاح</p>
-              <strong style="font-size: 18px">MedCore Desktop Suite</strong>
+        <!-- بطاقة العرض التفاعلية ثلاثية الأبعاد 3D Tilt -->
+        <div class="tilt-stage-wrap">
+          <div class="stage-caption">واجهة عربية سريعة صُممت لتقليل وقت انتظار المريض.</div>
+          <div
+            class="digital-stage tilt-card"
+            data-tilt
+            aria-label="معاينة تفاعلية لواجهة نظام MedCore"
+          >
+            <div class="stage-grid" aria-hidden="true"></div>
+            <div class="tilt-glare" aria-hidden="true"></div>
+
+            <div class="mc-mockup-window">
+              <div class="mc-mockup-bar">
+                <span dir="ltr">MedCore RIS / Clinic v2.4 — Localhost</span>
+                <div class="mc-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+              <div class="mc-mockup-body">
+                <div class="mc-kpi-row">
+                  <div class="mc-kpi">
+                    <small>فحوصات اليوم</small>
+                    <strong class="accent" dir="ltr">42</strong>
+                  </div>
+                  <div class="mc-kpi">
+                    <small>تقارير جاهزة</small>
+                    <strong dir="ltr">38</strong>
+                  </div>
+                  <div class="mc-kpi">
+                    <small>حالة الاتصال</small>
+                    <strong>أوفلاين 100%</strong>
+                  </div>
+                </div>
+
+                <div class="mc-table-card">
+                  <div class="mc-row">
+                    <div>
+                      <strong>أحمد محمود السيد</strong>
+                      <div style="font-size: 11.5px; color: rgba(255, 255, 255, 0.55)">
+                        أشعة مقطعية على الصدر · د. محمد عبد الكريم
+                      </div>
+                    </div>
+                    <span class="mc-badge done">تمت الطباعة PDF</span>
+                  </div>
+                  <div class="mc-row">
+                    <div>
+                      <strong>سارة إبراهيم حسن</strong>
+                      <div style="font-size: 11.5px; color: rgba(255, 255, 255, 0.55)">
+                        موجات فوق صوتية · أرشفة QR مرفقة
+                      </div>
+                    </div>
+                    <span class="mc-badge">قيد كتابة التقرير</span>
+                  </div>
+                  <div class="mc-row">
+                    <div>
+                      <strong>خالد عبد الرحمن</strong>
+                      <div style="font-size: 11.5px; color: rgba(255, 255, 255, 0.55)">
+                        رنين مغناطيسي · إيصال حراري #1084
+                      </div>
+                    </div>
+                    <span class="mc-badge done">مكتمل</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <span class="mc-ver-pill" id="mc-version">v1.0.0</span>
+
+            <span class="floating-tag">
+              <span aria-hidden="true">⚡</span>
+              <span>إيصال وتقرير موحّد في أقل من دقيقة.</span>
+            </span>
           </div>
-          <p style="font-size: 12px; color: var(--muted); line-height: 2; margin-bottom: 16px">
-            تُحدَّث روابط التحميل في هذه الصفحة تلقائياً فور صدور أي تحديث جديد، مع الحفاظ الكامل
-            على قواعد البيانات والنسخ الاحتياطية عند الترقية.
-          </p>
-          <div style="font-size: 11px; color: var(--ink); display: grid; gap: 8px">
-            <div>• نظام التشغيل: <strong>Windows 10 / 11 (64-bit)</strong></div>
-            <div>• تاريخ النشر: <strong id="mc-date">أحدث إصدار مستقر</strong></div>
-            <div>• التفعيل: <strong>مفتاح ترخيص رقمي (تجريبي / سنوي / دائم)</strong></div>
-          </div>
-        </aside>
+        </div>
       </section>
 
+      <!-- شريط القدرات -->
       <div class="capability-strip">
         <div class="shell">
-          <span>تثبيت بضغطة واحدة</span>
+          <span>استقبال وحسابات</span>
           <i aria-hidden="true">·</i>
-          <span>شبكة محلية LAN بدون إنترنت</span>
+          <span>تقارير Word و PDF</span>
           <i aria-hidden="true">·</i>
-          <span>تكامل Microsoft Word</span>
+          <span>أرشفة QR بالموبايل</span>
           <i aria-hidden="true">·</i>
-          <span>تحديثات مستمرة</span>
+          <span>يعمل بدون إنترنت</span>
         </div>
       </div>
 
-      <!-- قسم التحميل المباشر -->
-      <section class="shell section" id="downloads">
-        <div class="section-top">
-          <div>
-            <p class="eyebrow">مركز التحميل الرسمي</p>
-            <h2>حزم التثبيت الجاهزة.</h2>
-          </div>
-          <p class="section-description">
-            اختر الحزمة المناسبة للجهاز. كل التثبيتات تعمل بنظام المعالج القياسي (Next → Finish)
-            بدون أي إعدادات برمجية.
-          </p>
-        </div>
-
-        <div class="mc-dl-grid">
-          <!-- الحزمة 1: السيرفر الرئيسي -->
-          <article class="mc-dl-card featured">
-            <div>
-              <span class="mc-dl-tag">الحزمة الأساسية — لجهاز الاستقبال / السيرفر</span>
-              <h3>MedCore Server Setup</h3>
-              <p style="font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 2">
-                تثبيت السيرفر الرئيسي وقاعدة البيانات وخدمة التشغيل التلقائي في الخلفية مع فتح
-                الاتصال لأجهزة الأطباء والموبايل على الشبكة المحلية.
-              </p>
-            </div>
-            <div>
-              <a
-                id="dl-server-btn"
-                class="btn blue"
-                style="width: 100%; margin-bottom: 14px"
-                href="https://github.com/mk2373982-cyber/manzouma-ris/releases/latest/download/MedCore-Setup.exe"
-              >
-                <span>تحميل MedCore-Setup.exe</span>
-                <span>↓</span>
-              </a>
-              <div class="mc-dl-meta">
-                <span>الحجم: <strong id="dl-server-size">~75 MB</strong></span>
-                <span>•</span>
-                <span>Windows 10/11 64-bit</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- الحزمة 2: مساعد الوورد -->
-          <article class="mc-dl-card">
-            <div>
-              <span class="mc-dl-tag" style="background: #f1f5f9; color: #334155"
-                >ملحق الأطباء — اختياري</span
-              >
-              <h3>Manzouma Word Helper</h3>
-              <p style="font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 2">
-                يُثبّت على جهاز الطبيب لفتح قوالب التقارير داخل Microsoft Word مباشرة وحفظها
-                وتحويلها إلى PDF موحّد بضغطة زر.
-              </p>
-            </div>
-            <div>
-              <a
-                id="dl-word-btn"
-                class="btn dark"
-                style="width: 100%; margin-bottom: 14px"
-                href="https://github.com/mk2373982-cyber/manzouma-ris/releases/latest/download/Manzouma-Word-Setup.exe"
-              >
-                <span>تحميل Manzouma-Word-Setup.exe</span>
-                <span>↓</span>
-              </a>
-              <div class="mc-dl-meta">
-                <span>الحجم: <strong id="dl-word-size">~45 MB</strong></span>
-                <span>•</span>
-                <span>يتطلب Microsoft Word</span>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="mc-smartscreen" role="note">
-          <strong>تنبيه عند التشغيل الأول على ويندوز (Windows SmartScreen):</strong>
-          إذا ظهرت رسالة الحماية الزرقاء <em>"Windows protected your PC"</em> عند فتح ملف التثبيت
-          لأول مرة، اضغط على <strong>More info (معلومات إضافية)</strong> ثم اختر
-          <strong>Run anyway (التشغيل على أي حال)</strong> لاستكمال التثبيت بشكل طبيعي.
-        </div>
-      </section>
-
-      <!-- القطاعات الخمسة -->
+      <!-- قسم المميزات الأساسية -->
       <section class="p-service" id="features">
-        <div class="shell">
-          <div class="section-top">
-            <div>
-              <p class="eyebrow">مرونة تشغيلية كاملة</p>
-              <h2>مصمم لـ 5 قطاعات طبية.</h2>
-            </div>
-            <p class="section-description">
-              تتكيّف المصطلحات، قوائم الفحوصات، ونماذج الإيصالات والتقارير تلقائياً حسب تخصص منشأتك.
+        <div class="shell service-layout">
+          <div class="service-intro reveal-on-scroll">
+            <p class="eyebrow">مصمم من قلب بيئة العمل الطبية</p>
+            <h2>وداعاً لبطء البرامج<br />وتعقيد الشاشات.</h2>
+            <p>
+              كل شاشة في MedCore مبنية لتنفيذ المهمة بأقل عدد من النقرات، مع حفظ بيانات المرضى
+              محلياً على جهازك لضمان الخصوصية الكاملة وعدم التوقف عند انقطاع الإنترنت.
             </p>
+            <a class="btn blue magnetic-btn" data-magnetic href="#download">
+              <span>احصل على النسخة الكاملة</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
-          <div class="mc-sectors">
-            <div class="mc-sector-box">
-              <strong>مراكز الأشعة</strong>
-              <span>X-Ray، سونار، أشعة مقطعية، ورنين مع دعم PACS/DICOM.</span>
-            </div>
-            <div class="mc-sector-box">
-              <strong>معامل التحاليل</strong>
-              <span>تسجيل العينات، الإيصالات الحرارية، ومرفقات النتائج.</span>
-            </div>
-            <div class="mc-sector-box">
-              <strong>العيادات التخصصية</strong>
-              <span>إدارة الكشوفات، المتابعات، وروشتات وتقارير الطبيب.</span>
-            </div>
-            <div class="mc-sector-box">
-              <strong>العلاج الطبيعي</strong>
-              <span>متابعة الجلسات، الباقات، والمدفوعات والمديونيات.</span>
-            </div>
-            <div class="mc-sector-box">
-              <strong>المجمعات الطبية</strong>
-              <span>تعدد التخصصات والأطباء مع تقارير مالية منفصلة لكل عيادة.</span>
-            </div>
+          <div class="deliverables reveal-on-scroll">
+            <article>
+              <span class="deliverable-index" dir="ltr">01</span>
+              <div>
+                <h3>استقبال وإيصالات حرارية فورية</h3>
+                <p>
+                  تسجيل بيانات المريض والطبيب المحوّل والخصومات، وطباعة إيصال حراري 80mm برقم كودي
+                  وQR خاص بكل حالة.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span class="deliverable-index" dir="ltr">02</span>
+              <div>
+                <h3>محرر تقارير Word و PDF مدمج</h3>
+                <p>
+                  قوالب تقارير جاهزة قابلة للتعديل السريع مع ترويسة المركز وتوقيع الطبيب وتصدير
+                  مباشر لملف PDF موحّد.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span class="deliverable-index" dir="ltr">03</span>
+              <div>
+                <h3>أرشفة المرفقات بكاميرا الموبايل</h3>
+                <p>
+                  امسح كود QR من أي هاتف على الشبكة المحلية لرفع صورة الروشتة أو الفحوصات السابقة
+                  مباشرة داخل ملف المريض.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span class="deliverable-index" dir="ltr">04</span>
+              <div>
+                <h3>تقارير مالية وإحصائيات دقيقة</h3>
+                <p>
+                  متابعة الإيرادات اليومية، نسب الأطباء المحوّلين، والمدفوعات الآجلة بضغطة زر مع
+                  نسخ احتياطي تلقائي.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- خطوات التثبيت -->
-      <section class="shell section" id="install">
-        <div class="section-top">
+      <!-- قسم دورة العمل -->
+      <section class="shell section process-section" id="workflow">
+        <div class="section-top reveal-on-scroll">
           <div>
-            <p class="eyebrow">جاهز للعمل خلال 5 دقائق</p>
-            <h2>خطوات التثبيت والتفعيل.</h2>
+            <p class="eyebrow">سلاسة من لحظة دخول المريض</p>
+            <h2>كيف يعمل النظام داخل مركزك؟</h2>
           </div>
           <p class="section-description">
-            تواصل معنا عبر واتساب للحصول على كود تجربة مجاني لمدة 14 يوماً أو لتفعيل الباقة المناسبة.
+            ربط متناغم بين مكتب الاستقبال، غرفة الفحص، والطبيب الكاتب للتقرير عبر الشبكة الداخلية.
           </p>
         </div>
-        <ol class="process-steps">
+        <ol class="process-steps reveal-on-scroll">
           <li>
             <span dir="ltr">01</span>
-            <h3>تثبيت الحزمة</h3>
-            <p>شغّل ملف MedCore-Setup.exe على جهاز السيرفر واضغط Next حتى انتهاء التثبيت.</p>
+            <h3>تسجيل الحالة في الاستقبال</h3>
+            <p>
+              إدخال اسم المريض ونوع الفحص في ثوانٍ، وطباعة الإيصال الحراري وإرسال تنبيه فوري لقائمة
+              الانتظار.
+            </p>
           </li>
           <li>
             <span dir="ltr">02</span>
-            <h3>إدخال كود الترخيص</h3>
-            <p>افتح لوحة الإدارة والصق مفتاح الترخيص المُوقّع لتفعيل النظام والإضافات المختارة.</p>
+            <h3>إرفاق الطلبات وكتابة التقرير</h3>
+            <p>
+              تصوير الروشتة بالموبايل عبر QR، وفتح قالب التقرير الجاهز لإتمام الصياغة الطبية دون
+              تكرار البيانات.
+            </p>
           </li>
           <li>
             <span dir="ltr">03</span>
-            <h3>ربط الأجهزة والبدء</h3>
-            <p>افتح رابط السيرفر من أي جهاز أو موبايل على نفس شبكة الواي فاي وابدأ العمل فوراً.</p>
+            <h3>التسليم والمشاركة عبر واتساب</h3>
+            <p>
+              تصدير التقرير النهائي كملف PDF عالي الجودة جاهز للطباعة أو الإرسال المباشر للمريض أو
+              الطبيب المعالج.
+            </p>
           </li>
         </ol>
+
+        <div class="mc-specs-grid reveal-on-scroll">
+          <div class="mc-spec-box">
+            <span>نظام التشغيل</span>
+            <strong>Windows 10 / 11 (64-bit)</strong>
+            <p>يعمل بكفاءة عالية حتى على الأجهزة المتوسطة دون الحاجة لمواصفات خوادم مكلفة.</p>
+          </div>
+          <div class="mc-spec-box">
+            <span>الشبكة والخصوصية</span>
+            <strong>Local-First SQLite</strong>
+            <p>بيانات مرضاك محفوظة داخل مركزك بالكامل مع إمكانية الربط الداخلي بين عدة أجهزة.</p>
+          </div>
+          <div class="mc-spec-box">
+            <span>الدعم والتخصيص</span>
+            <strong>تهيئة كاملة لمركزك</strong>
+            <p>إضافة شعار المركز، قائمة الفحوصات والأسعار، وقوالب التقارير الخاصة بأطبائك.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- قسم التحميل والتواصل -->
+      <section class="p-contact" id="download">
+        <div class="shell contact-layout reveal-on-scroll">
+          <div class="contact-copy">
+            <p class="eyebrow">ابدأ تطوير إدارة مركزك</p>
+            <h2>حمّل النسخة أو<br />اطلب عرضاً مباشراً.</h2>
+            <p>
+              تواصل معنا للحصول على رابط التحميل المباشر، أو لترتيب جلسة تهيئة وتجربة مجانية على
+              جهاز مركزك.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px">
+              <a
+                class="btn blue magnetic-btn"
+                data-magnetic
+                href="https://wa.me/201555205993?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D9%86%D8%B3%D8%AE%D8%A9%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D9%85%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20MedCore"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>اطلب رابط التحميل عبر واتساب</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="round-link" href="./index.html">
+                <span class="round-arrow" aria-hidden="true">→</span>
+                <span>العودة لموقع واجهة</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="request-form" data-kind="medcore">
+            <label>
+              اسم المركز أو العيادة
+              <input
+                name="name"
+                required
+                maxlength="100"
+                placeholder="مثال: مركز الأمل للأشعة"
+                autocomplete="organization"
+              />
+            </label>
+            <label>
+              التخصص وعدد الأجهزة
+              <input
+                name="field"
+                required
+                maxlength="160"
+                placeholder="أشعة / معمل / عيادة — جهاز واحد أو شبكة"
+              />
+            </label>
+            <label>
+              ملاحظات أو استفسارات إضافية
+              <textarea
+                name="details"
+                required
+                maxlength="2000"
+                rows="3"
+                placeholder="هل تحتاج طابعة إيصالات حرارية أو ربط موبايل QR؟"
+              ></textarea>
+            </label>
+            <button type="submit" class="btn blue magnetic-btn" data-magnetic>
+              <span>أرسل طلب التجربة على واتساب</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </button>
+            <p class="form-note">
+              يفتح واتساب مباشرة برسالة مجهزة بتفاصيل مركزك دون حفظ أي بيانات خارجية.
+            </p>
+            <p class="form-result" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </section>
     </main>
 
     <footer class="p-footer shell">
       <a class="p-logo" href="./index.html">
         <span class="logo-shape" aria-hidden="true"></span>
-        <span>واجهة</span>
+        <span>واجهة — MedCore</span>
       </a>
-      <span>MedCore — أحد حلول الأعمال الرقمية.</span>
-      <a href="#top">لأول الصفحة ↑</a>
+      <span>منظومة طبية متكاملة، بسرعة واستقرار.</span>
+      <a href="#top" data-top>لأول الصفحة ↑</a>
     </footer>
 
-    <script>
-      (async function hydrateLatestRelease() {
-        const repo = "mk2373982-cyber/manzouma-ris";
-        try {
-          const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
-            headers: { Accept: "application/vnd.github+json" },
-          });
-          if (!res.ok) return;
-          const data = await res.json();
-          if (data.tag_name) {
-            const verEl = document.getElementById("mc-version");
-            if (verEl) verEl.textContent = data.tag_name;
-          }
-          if (data.published_at) {
-            const dateEl = document.getElementById("mc-date");
-            if (dateEl) {
-              dateEl.textContent = new Intl.DateTimeFormat("ar-EG", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              }).format(new Date(data.published_at));
-            }
-          }
-          if (Array.isArray(data.assets)) {
-            const fmtMB = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-            const serverAsset = data.assets.find((a) => a.name === "MedCore-Setup.exe");
-            const wordAsset = data.assets.find((a) => a.name === "Manzouma-Word-Setup.exe");
-            if (serverAsset) {
-              document.getElementById("dl-server-btn").href = serverAsset.browser_download_url;
-              document.getElementById("dl-server-size").textContent = fmtMB(serverAsset.size);
-            }
-            if (wordAsset) {
-              document.getElementById("dl-word-btn").href = wordAsset.browser_download_url;
-              document.getElementById("dl-word-size").textContent = fmtMB(wordAsset.size);
-            }
-          }
-        } catch (_) {
-          // روابط /releases/latest/download/ تعمل كاحتياطي مباشر دائماً
-        }
-      })();
-    </script>
+    <script src="./script.js" defer></script>
   </body>
 </html>
